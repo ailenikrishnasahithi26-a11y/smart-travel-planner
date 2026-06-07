@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trip Plan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <img id="destinationImage" class="hero-img">
+
+  <div id="budget"></div>
+
+  <div class="card">
+    <h2>Plan</h2>
+    <div id="plan"></div>
+  </div>
+
+  <div class="card">
+    <h2>Food</h2>
+    <div id="hotels"></div>
+  </div>
+
+  <div class="card">
+    <h2>Attractions</h2>
+    <div id="attractions"></div>
+  </div>
+
+  <div id="map"></div>
+
+</div>
+
+<div class="chatbot">
+  <div id="chatBox"></div>
+  <input id="chatInput">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script src="script.js"></script>
+
+<script async
+src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap">
+</script>
+
+</body>
+</html>

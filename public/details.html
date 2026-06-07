@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trip Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: white;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* MAP */
+    #map {
+      height: 400px;
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* SECTION */
+    .section-box {
+      background: rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* HOTEL CONTAINER */
+    .hotel-container {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding-top: 15px;
+      scroll-behavior: smooth;
+    }
+
+    /* SCROLLBAR */
+    .hotel-container::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .hotel-container::-webkit-scrollbar-thumb {
+      background: #6366f1;
+      border-radius: 10px;
+    }
+
+    /* HOTEL CARD */
+    .hotel-card {
+      min-width: 250px;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+      color: black;
+      transition: 0.3s;
+    }
+
+    .hotel-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .hotel-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .hotel-info {
+      padding: 12px;
+    }
+
+    .hotel-info h6 {
+      margin: 5px 0;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .rating {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .hotel-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hotel-actions button {
+      flex: 1;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .details-btn {
+      background: #6366f1;
+    }
+
+    .reviews-btn {
+      background: #10b981;
+    }
+
+    .hotel-actions button:hover {
+      opacity: 0.9;
+    }
+
+    /* LOADING */
+    .loading {
+      text-align: center;
+      opacity: 0.7;
+      width: 100%;
+      padding: 20px;
+    }
+
+    /* EMPTY STATE */
+    .empty {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.8;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h2>🗺️ Trip Details</h2>
+
+  <!-- MAP -->
+  <div id="map"></div>
+
+  <!-- HOTELS -->
+  <div class="section-box">
+    <h3>🏨 Nearby Hotels</h3>
+
+    <!-- FIXED: removed loading class after JS renders -->
+    <div id="hotelList" class="hotel-container">
+      <div class="loading">Fetching hotels...</div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="details.js"></script>
+
+</body>
+</html>
